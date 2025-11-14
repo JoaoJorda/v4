@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Personal Organizer em 7 Dias - Comece Hoje!</title>
+    <meta name="description" content="Aprenda a ser Personal Organizer em 7 dias. Método profissional, prático e direto. De R$9 a R$19 com garantia de 7 dias.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d81b60;
+            --primary-dark: #ad1457;
+            --secondary: #f48fb1;
+            --success: #10b981;
+            --dark: #1a1a2e;
+            --dark-purple: #4a1942;
+            --purple: #7b3f8f;
+            --light-pink: #fce4ec;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        /* TICKER TAPE PREMIUM */
+        .ticker-tape {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--dark-purple) 25%, var(--purple) 50%, var(--dark-purple) 75%, var(--dark) 100%);
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            border-bottom: 3px solid var(--primary);
+            z-index: 1000;
+        }
+
+        .ticker-tape::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            padding: 0 80px;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            text-shadow: 0 0 20px rgba(244, 143, 177, 0.5);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* HERO SECTION EXPLOSIVA */
+        .hero {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 40%, #f48fb1 100%);
+            padding: 120px 20px 140px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(216,27,96,0.2) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, #fff);
+            z-index: 1;
+        }
+
+        .particles {
+            display: none;
+        }
+
+        .particle {
+            display: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 30px;
+            text-shadow: 2px 4px 8px rgba(0,0,0,0.1);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 2s ease-in-out infinite, fadeInDown 0.8s ease-out 0.2s backwards;
+            box-shadow: 0 10px 40px rgba(216, 27, 96, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 10px 40px rgba(216, 27, 96, 0.5); 
+            }
+            50% { 
+                transform: scale(1.08); 
+                box-shadow: 0 15px 50px rgba(216, 27, 96, 0.7); 
+            }
+        }
+
+        h1 {
+            font-size: 56px;
+            color: var(--dark);
+            margin-bottom: 35px;
+            line-height: 1.2;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, #e91e63 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: rgba(216, 27, 96, 0.2);
+            z-index: -1;
+            transform: skewX(-12deg);
+            animation: expand 0.6s ease-out 0.8s backwards;
+        }
+
+        @keyframes expand {
+            from { transform: skewX(-12deg) scaleX(0); }
+            to { transform: skewX(-12deg) scaleX(1); }
+        }
+
+        .hero-text {
+            font-size: 22px;
+            color: var(--dark-purple);
+            margin-bottom: 50px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        /* BOTÃO CTA PREMIUM */
+        .cta-button {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 25px 70px;
+            font-size: 19px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button::after {
+            content: '→';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: right 0.3s;
+            font-size: 24px;
+        }
+
+        .cta-button:hover::after {
+            right: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(16, 185, 129, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* Promessa Principal com Background */
+        .section-promise {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
+                url('https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 120px 20px;
+            position: relative;
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-purple) 50%, var(--purple) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-dark::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(244, 143, 177, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(216, 27, 96, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(123, 63, 143, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .section-dark::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(244,143,177,0.03) 49%, rgba(244,143,177,0.03) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(244,143,177,0.03) 49%, rgba(244,143,177,0.03) 51%, transparent 52%);
+            background-size: 40px 40px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .section-light {
+            background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+        }
+
+        h2 {
+            font-size: 48px;
+            margin-bottom: 70px;
+            text-align: center;
+            font-weight: 900;
+            position: relative;
+            line-height: 1.3;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 30px auto 0;
+            border-radius: 10px;
+        }
+
+        /* FEATURE CARDS PREMIUM */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 45px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
+            background-size: 200% 100%;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+            animation: gradientShift 3s infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(216,27,96,0.05) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .feature-card:hover::after {
+            transform: scale(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 30px 70px rgba(216, 27, 96, 0.2);
+            border-color: rgba(216, 27, 96, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+            display: inline-block;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .feature-card:hover .feature-icon {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-20px); }
+            50% { transform: translateY(-10px); }
+            75% { transform: translateY(-15px); }
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* OBJEÇÕES */
+        .objection-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px 35px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--secondary);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .objection-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+            transition: width 0.4s ease;
+        }
+
+        .objection-item:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .objection-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(15px) scale(1.02);
+            border-left-width: 10px;
+            box-shadow: 0 10px 40px rgba(244, 143, 177, 0.3);
+        }
+
+        .objection-title {
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 19px;
+            text-shadow: 0 0 20px rgba(244, 143, 177, 0.5);
+        }
+
+        .objection-item div:last-child {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* BONUS LIST */
+        .bonus-list {
+            background: white;
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+            max-width: 950px;
+            margin: 0 auto;
+            border: 4px solid #f3f4f6;
+            position: relative;
+        }
+
+        .bonus-list::before {
+            content: '🎁';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 80px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .bonus-item {
+            padding: 25px 0;
+            border-bottom: 3px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .bonus-item:last-child {
+            border-bottom: none;
+        }
+
+        .bonus-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: linear-gradient(90deg, rgba(16,185,129,0.1), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .bonus-item:hover::before {
+            width: 100%;
+        }
+
+        .bonus-item:hover {
+            padding-left: 15px;
+        }
+
+        .bonus-icon {
+            color: var(--success);
+            margin-right: 25px;
+            font-size: 32px;
+            font-weight: 900;
+            min-width: 32px;
+            filter: drop-shadow(0 2px 8px rgba(16,185,129,0.3));
+        }
+
+        .bonus-item span:last-child {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* MODULES */
+        .module-list {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .module-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 35px;
+            margin-bottom: 22px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(244, 143, 177, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(244,143,177,0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .module-item:hover::before {
+            left: 100%;
+        }
+
+        .module-item:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(15px) scale(1.02);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 40px rgba(244, 143, 177, 0.3);
+        }
+
+        .module-number {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            margin-right: 30px;
+            flex-shrink: 0;
+            font-size: 24px;
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.5);
+            position: relative;
+        }
+
+        .module-number::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--success), var(--primary));
+            background-size: 300% 300%;
+            animation: gradientRotate 3s ease infinite;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .module-item:hover .module-number::before {
+            opacity: 0.7;
+        }
+
+        @keyframes gradientRotate {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .module-item span:last-child {
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        /* GUARANTEE */
+        .guarantee-badge {
+            text-align: center;
+            margin: 70px 0;
+        }
+
+        .guarantee-icon {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: white;
+            margin-bottom: 35px;
+            box-shadow: 0 25px 70px rgba(244, 143, 177, 0.5);
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .guarantee-icon::before {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--primary), var(--secondary), var(--success), var(--primary));
+            animation: rotate 4s linear infinite;
+            z-index: -1;
+        }
+
+        .guarantee-icon::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: white;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* TARGET LIST */
+        .target-list {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .target-item {
+            background: white;
+            padding: 28px 35px;
+            margin-bottom: 22px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .target-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: linear-gradient(90deg, rgba(216,27,96,0.1), transparent);
+            transition: width 0.4s ease;
+        }
+
+        .target-item:hover::before {
+            width: 100%;
+        }
+
+        .target-item:hover {
+            transform: translateX(15px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(216, 27, 96, 0.2);
+            border-left-color: var(--primary);
+        }
+
+        .target-icon {
+            color: var(--primary);
+            margin-right: 25px;
+            font-size: 32px;
+            font-weight: 900;
+            min-width: 32px;
+            filter: drop-shadow(0 2px 8px rgba(216,27,96,0.3));
+        }
+
+        .target-item span:last-child {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-purple) 50%, var(--purple) 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(244,143,177,0.15) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .price-comparison {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 50px 45px;
+            border-radius: 30px;
+            max-width: 750px;
+            margin: 50px auto;
+            backdrop-filter: blur(20px);
+            border: 3px solid rgba(244, 143, 177, 0.3);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #ef4444;
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(239,68,68,0.5);
+        }
+
+        .new-price {
+            font-size: 90px;
+            font-weight: 900;
+            color: var(--secondary);
+            margin: 30px 0;
+            filter: drop-shadow(0 0 30px rgba(244, 143, 177, 0.7));
+        }
+
+        .emphasis-box {
+            max-width: 750px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 50px 45px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(244, 143, 177, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .emphasis-box h3 {
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-size: 30px;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(244, 143, 177, 0.5);
+        }
+
+        .emphasis-box p {
+            font-size: 20px;
+            line-height: 1.9;
+            font-weight: 500;
+        }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 38px; }
+            h2 { font-size: 34px; }
+            .hero { padding: 80px 20px 100px; }
+            .section { padding: 80px 20px; }
+            .new-price { font-size: 64px; }
+            .cta-button { 
+                padding: 20px 45px; 
+                font-size: 16px;
+            }
+            .cta-button::after {
+                display: none;
+            }
+            .features-grid { 
+                gap: 25px;
+                grid-template-columns: 1fr;
+            }
+            .ticker-item {
+                padding: 0 40px;
+                font-size: 12px;
+            }
+            .logo { font-size: 24px; }
+            .hero-text { font-size: 18px; }
+            .feature-icon { font-size: 50px; }
+            .guarantee-icon {
+                width: 150px;
+                height: 150px;
+                font-size: 70px;
+            }
+            .bonus-list {
+                padding: 40px 30px;
+            }
+            .module-number {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles for Hero -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Ticker Tape -->
+    <div class="ticker-tape">
+        <div class="ticker-content">
+            <span class="ticker-item">🔥 ACESSO IMEDIATO</span>
+            <span class="ticker-item">✅ GARANTIA DE 7 DIAS</span>
+            <span class="ticker-item">⚡ BLACK WEEK</span>
+            <span class="ticker-item">🎁 OFERTA ESPECIAL</span>
+            <span class="ticker-item">🔥 ACESSO IMEDIATO</span>
+            <span class="ticker-item">✅ GARANTIA DE 7 DIAS</span>
+            <span class="ticker-item">⚡ BLACK WEEK</span>
+            <span class="ticker-item">🎁 OFERTA ESPECIAL</span>
+            <span class="ticker-item">🔥 ACESSO IMEDIATO</span>
+            <span class="ticker-item">✅ GARANTIA DE 7 DIAS</span>
+            <span class="ticker-item">⚡ BLACK WEEK</span>
+            <span class="ticker-item">🎁 OFERTA ESPECIAL</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="logo">🏠 Curso Personal Organizer</div>
+            <div class="badge">🔥 NOVA TURMA LIBERADA</div>
+            <h1>Transforme o Caos em Organização com o <span class="highlight">Método</span> que Traz Funcionalidade para Qualquer Ambiente!</h1>
+            <p class="hero-text">O método simples, rápido e profissional para começar a atender clientes — mesmo sendo iniciante</p>
+        </div>
+    </section>
+
+    <!-- Promessa Principal -->
+    <section class="section section-promise">
+        <div class="container">
+            <h2>🔥 Transforme sua habilidade de organizar em um trabalho pago em apenas 7 dias com um método simples, direto e comprovado — mesmo que você esteja começando do zero.</h2>
+            <div style="text-align: center; font-size: 22px; max-width: 950px; margin: 40px auto; line-height: 2;">
+                <p style="font-weight: 700; margin-bottom: 30px; color: var(--primary); font-size: 26px;">Sim.</p>
+                <p style="margin-bottom: 30px; font-weight: 500;">Em 7 dias você aprende o método profissional, cria seu primeiro portfólio e já está pronta para cobrar pelos seus atendimentos.</p>
+                <p style="font-weight: 700; margin-bottom: 20px; font-size: 24px;">Sem frescura.<br>Sem teoria infinita.</p>
+                <p style="font-weight: 800; color: var(--primary); font-size: 26px; text-shadow: 0 2px 10px rgba(216,27,96,0.3);">Só o que realmente funciona no campo — e que gera pagamento no PIX.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quebra de Objeções -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>🎯 Mesmo que você ache que não consegue...</h2>
+            <div style="max-width: 1100px; margin: 0 auto;">
+                <div class="objection-item fade-in">
+                    <div class="objection-title">Mesmo que você ache que "não leva jeito"</div>
+                    <div>→ O método é tão simples e visual que qualquer pessoa consegue aplicar.</div>
+                </div>
+                <div class="objection-item fade-in">
+                    <div class="objection-title">Mesmo que você não tenha dinheiro para comprar organizadores</div>
+                    <div>→ Você aprende técnicas profissionais usando o que o cliente já tem em casa.</div>
+                </div>
+                <div class="objection-item fade-in">
+                    <div class="objection-title">Mesmo que você nunca tenha organizado a casa de ninguém</div>
+                    <div>→ O método te ensina como montar seu primeiro portfólio em 7 dias.</div>
+                </div>
+                <div class="objection-item fade-in">
+                    <div class="objection-title">Mesmo que você seja tímida ou insegura</div>
+                    <div>→ Você recebe scripts prontos para diagnóstico, conversa com clientes e fechamento.</div>
+                </div>
+                <div class="objection-item fade-in">
+                    <div class="objection-title">Mesmo que sua casa esteja bagunçada</div>
+                    <div>→ Ela vira seu laboratório e seu primeiro "case" profissional.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que vai aprender -->
+    <section class="section section-light">
+        <div class="container">
+            <h2>💡 O QUE VOCÊ VAI APRENDER NO MÉTODO</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🏠</div>
+                    <div class="feature-title">Técnicas profissionais de organização usadas em atendimentos reais</div>
+                    <p>Sala, entrada, cozinha, quarto, roupas, banheiro e lavanderia.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📸</div>
+                    <div class="feature-title">Como montar um portfólio irresistível em 7 dias</div>
+                    <p>Modelos, ângulos, antes e depois e como editar tudo pelo celular.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-title">Como fazer diagnóstico como uma verdadeira Personal Organizer</div>
+                    <p>Roteiros, perguntas e abordagem que geram confiança instantânea.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">Como cobrar mesmo sendo iniciante</div>
+                    <p>Tabela simples de preços + como oferecer seu primeiro atendimento.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">✨</div>
+                    <div class="feature-title">Métodos de setorização, categorização e padronização</div>
+                    <p>Para organizar rápido, com estética e mantendo a funcionalidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bônus -->
+    <section class="section">
+        <div class="container">
+            <h2>🎁 VOCÊ TAMBÉM RECEBE (BÔNUS PROFISSIONAIS)</h2>
+            <div class="bonus-list fade-in">
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Checklist Profissional de Organização por Ambiente</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Roteiro de Diagnóstico para Primeira Visita</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Guia: Como Cobrar Seu Primeiro Serviço</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Modelo de Portfólio editável</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Scripts de Captação para conseguir clientes-teste</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 50px; font-size: 22px; font-style: italic; font-weight: 700; color: var(--primary);">
+                Cada bônus sozinho valeria mais do que o preço do método.
+            </p>
+        </div>
+    </section>
+
+    <!-- Para quem é -->
+    <section class="section section-light">
+        <div class="container">
+            <h2>🌱 PARA QUEM É ESSE MÉTODO</h2>
+            <div class="target-list">
+                <div class="target-item fade-in">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer começar como Personal Organizer</span>
+                </div>
+                <div class="target-item fade-in">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer renda extra organizando casas</span>
+                </div>
+                <div class="target-item fade-in">
+                    <span class="target-icon">●</span>
+                    <span>Para quem já organiza, mas não sabe transformar isso em profissão</span>
+                </div>
+                <div class="target-item fade-in">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer aprender um método prático, simples e aplicável</span>
+                </div>
+                <div class="target-item fade-in">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer começar a atender o quanto antes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estrutura -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>📌 ESTRUTURA DO MÉTODO EM 9 PARTES</h2>
+            <div class="module-list">
+                <div class="module-item fade-in">
+                    <span class="module-number">1</span>
+                    <span>Fundamentos da profissão</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">2</span>
+                    <span>Sala e entrada</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">3</span>
+                    <span>Documentos e mesa</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">4</span>
+                    <span>Quarto</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">5</span>
+                    <span>Roupas e acessórios</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">6</span>
+                    <span>Cozinha profissional</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">7</span>
+                    <span>Banheiro</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">8</span>
+                    <span>Lavanderia</span>
+                </div>
+                <div class="module-item fade-in">
+                    <span class="module-number">9</span>
+                    <span>Portfólio + captação de clientes</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 60px; font-size: 24px; font-weight: 700;">
+                Tudo no formato: rápido, visual e direto ao ponto.
+            </p>
+        </div>
+    </section>
+
+    <!-- Garantia -->
+    <section class="section">
+        <div class="container">
+            <div class="guarantee-badge fade-in">
+                <div class="guarantee-icon">🏆</div>
+                <h2>7 DIAS DE GARANTIA</h2>
+                <p style="font-size: 20px; max-width: 850px; margin: 30px auto; line-height: 1.9; font-weight: 500;">
+                    Estamos <strong style="color: var(--primary);">comprometidos com a sua satisfação</strong> e acreditamos totalmente na qualidade do nosso método! Por isso, oferecemos uma <strong style="color: var(--primary);">garantia incondicional de 7 dias</strong>.<br><br>
+                    Experimente nosso curso <strong style="color: var(--primary);">sem risco</strong>. Se, e não é isso que ocorre, você não ficar <strong style="color: var(--primary);">completamente satisfeito</strong>, solicite um reembolso total dentro do período.<br><br>
+                    <span style="font-weight: 700; font-size: 22px; color: var(--dark);">Não perca tempo — a mudança começa agora!</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preço e CTA Final -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>💸 INVESTIMENTO SIMBÓLICO</h2>
+            <p style="font-size: 24px; margin-bottom: 40px; font-weight: 600;">
+                Cursos dessa área custam R$300, R$500 e até R$1.000+.
+            </p>
+            <div class="price-comparison fade-in">
+                <div class="old-price">De R$ 300 a R$ 1.000+</div>
+                <div style="font-size: 26px; margin: 25px 0; font-weight: 700;">O método está disponível por:</div>
+                <div class="new-price">R$ 9 a R$ 19</div>
+                <div style="font-size: 20px; color: var(--secondary); font-weight: 700; text-shadow: 0 0 20px rgba(244,143,177,0.5);">(acesso vitalício)</div>
+            </div>
+            <div class="emphasis-box fade-in">
+                <h3>Por quê tão barato?</h3>
+                <p style="font-size: 21px; line-height: 2;">
+                    → Porque minha missão aqui é te colocar no mercado o mais rápido possível.<br>
+                    E para isso, tirar a barreira do preço é essencial.
+                </p>
+            </div>
+            <h2 style="margin: 70px 0 40px; font-size: 52px;">🚀 CHAMADA PARA AÇÃO</h2>
+            <h3 style="font-size: 32px; margin-bottom: 60px; font-weight: 700; line-height: 1.6; max-width: 900px; margin-left: auto; margin-right: auto;">
+                👉 Comece agora e dê seu primeiro passo como Personal Organizer em 7 dias.<br>
+                <span style="color: var(--secondary); text-shadow: 0 0 20px rgba(244, 143, 177, 0.5);">Por menos do que você gasta em um lanche.</span>
+            </h3>
+            <button class="cta-button" onclick="window.location.href='#checkout'">QUERO ACESSAR O MÉTODO AGORA</button>
+            <p style="margin-top: 30px; font-size: 14px; opacity: 0.7;">✓ Acesso imediato após a compra | ✓ Garantia de 7 dias | ✓ Suporte incluso</p>
+        </div>
+    </section>
+
+    <script>
+        // Duplicar o conteúdo do ticker para scroll infinito
+        const tickerContent = document.querySelector('.ticker-content');
+        tickerContent.innerHTML += tickerContent.innerHTML;
+
+        // Animação de scroll para elementos
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos os elementos com fade-in
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Inicializar quando o DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✨ Landing Page Personal Organizer Carregada com Sucesso!');
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
